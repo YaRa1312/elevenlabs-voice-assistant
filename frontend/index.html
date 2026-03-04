@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice Chat Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="grid-noise"></div>
+
+    <main class="app-shell">
+      <section class="intro-panel">
+        <p class="eyebrow">chat-script-studio frontend</p>
+        <h1>Voice Chat Studio</h1>
+        <p class="lead">
+          Hold the mic to speak, or type a message. Audio goes to ElevenLabs STT, your local
+          Ollama handles the reply, and ElevenLabs sends audio back when available.
+        </p>
+
+        <div class="badge-row">
+          <span id="healthBadge" class="badge">Checking backend</span>
+          <span id="sessionBadge" class="badge badge-muted">Session pending</span>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="pipeline-step">
+            <span class="step-dot"></span>
+            <strong>Browser Mic</strong>
+            <span>Press and hold to record.</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-dot"></span>
+            <strong>ElevenLabs STT</strong>
+            <span>Speech is transcribed server-side.</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-dot"></span>
+            <strong>Ollama</strong>
+            <span>Runs on your machine, outside the container.</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-dot"></span>
+            <strong>ElevenLabs TTS</strong>
+            <span>Reply audio plays in-browser when quota is available.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="conversation-panel">
+        <header class="panel-header">
+          <div>
+            <p class="panel-kicker">Realtime session</p>
+            <h2>Conversation</h2>
+          </div>
+          <div class="status-stack">
+            <span class="status-label">Status</span>
+            <strong id="statusText">Idle</strong>
+          </div>
+        </header>
+
+        <section id="transcript" class="transcript" aria-live="polite">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-orb"></div>
+            <p>Press and hold the mic to start a voice turn, or send a text message below.</p>
+          </div>
+        </section>
+
+        <section class="control-deck">
+          <div class="voice-dock">
+            <button
+              id="recordButton"
+              type="button"
+              class="mic-button"
+              aria-label="Press and hold to talk"
+            >
+              <span class="mic-ring mic-ring-a"></span>
+              <span class="mic-ring mic-ring-b"></span>
+              <span class="mic-core">
+                <span class="mic-glyph"></span>
+              </span>
+            </button>
+            <p id="recordHint" class="voice-hint">Hold to talk</p>
+            <p id="recordMeta" class="voice-meta">Browser mic ready</p>
+          </div>
+
+          <form id="textForm" class="composer">
+            <label class="composer-label" for="messageInput">Text fallback</label>
+            <textarea
+              id="messageInput"
+              name="message"
+              rows="4"
+              placeholder="Ask a question, continue the conversation, or test the backend without voice."
+            ></textarea>
+            <div class="composer-actions">
+              <button id="sendButton" type="submit" class="action-button action-primary">
+                Send
+              </button>
+              <button id="resetButton" type="button" class="action-button action-secondary">
+                New session
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <footer class="telemetry-bar" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </footer>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message-card">
+        <div class="message-avatar"></div>
+        <div class="message-main">
+          <header class="message-meta">
+            <span class="message-role"></span>
+            <span class="message-note"></span>
+          </header>
+          <p class="message-content"></p>
+          <div class="message-actions" hidden>
+            <button type="button" class="message-action-button">Save mp3</button>
+          </div>
+          <p class="message-warning" hidden></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
